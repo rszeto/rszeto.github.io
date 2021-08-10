@@ -67,7 +67,11 @@ nav {
 }
 
 .site-description {
-    font-size: 13pt;
+  font-size: 13pt;
+}
+
+.site-description-extra {
+  display: block;
 }
 
 // Define header on large screens 
@@ -81,6 +85,10 @@ nav {
   }
 
   .site-avatar-container-small {
+    display: none;
+  }
+
+  .site-description-extra {
     display: none;
   }
 

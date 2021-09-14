@@ -1,0 +1,19 @@
+version: '3'
+services:
+  jekyll:
+    image: github-pages
+    environment:
+      - "JEKYLL_GITHUB_TOKEN:${JEKYLL_GITHUB_TOKEN}"
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./:/usr/src/app
+    tty: true
+  make:
+    image: github-pages
+    environment:
+      - "JEKYLL_GITHUB_TOKEN:${JEKYLL_GITHUB_TOKEN}"
+    volumes:
+      - ./:/usr/src/app
+    tty: true
+    command: "/usr/bin/make"

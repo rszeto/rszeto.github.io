@@ -11,6 +11,12 @@ This is a GitHub Pages website powered by Jekyll.
 
 `Dockerfile` includes dependencies for running GitHub Pages and building the website's publications. `docker-compose.yml` specifies two services: (i) `jekyll`, which runs the website, and (ii) `make`, which builds the publications for inclusion on the website.
 
+Before building the website, the `github-pages` Docker image must be built first:
+
+```
+docker build -t github-pages .
+```
+
 Compiling the publications and running the website can be done with one command:
 
 ```

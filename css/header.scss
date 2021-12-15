@@ -17,18 +17,11 @@ nav {
     font-weight: 300;
     font-size: 14pt;
     letter-spacing: 1px;
-    margin-left: 20px;
-    margin-right: 20px;
 
     &:hover, &:active, &:focus {
       color: $white;
     }
   }
-}
-
-#masthead-top {
-  min-height: 10px;
-  background: $umich_blue;
 }
 
 #masthead-middle {
@@ -38,87 +31,35 @@ nav {
   color: $white;
 }
 
-.site-avatar-container {
-  display: none;
-}
-
-.site-avatar-container-small {
-  display: inline-block;
-  text-align: center;
-}
-
-.site-avatar-container .site-avatar img {
-  height: 70px;
-}
-
-.site-avatar-container-small .site-avatar img {
-  height: 200px;
-}
-
 .site-info {
   text-align: center;
 }
 
 .site-name a {
-  font-size: 36pt;
+  font-size: 44pt;
   font-weight: bold;
   margin-bottom: 5px;
   color: $white;
+  
+  &:hover, &:active, &:focus {
+    color: $umich_yellow;
+  }
 }
 
 .site-description {
   font-size: 13pt;
 }
 
-.site-description-extra {
-  display: block;
-}
-
 // Define header on large screens 
-@media (min-width: 992px) {
-  .site-name a {
-    color: $umich_blue;
-  }
-
-  .site-info {
-    text-align: left;
-  }
-
-  .site-avatar-container-small {
-    display: none;
-  }
-
-  .site-description-extra {
-    display: none;
-  }
-
-  .site-avatar-container {
-    display: inline-block;
-    text-align: right;
-    padding-right: 25px;
-  }
-
-  #masthead-top {
-    background: $umich_yellow;
-  }
-
-  #masthead-middle {
-    background: $white;
-    color: $black;
-  }
-
+@media (min-width: 650px) {
   nav {
-    text-align: left;
-    padding-bottom: 5px;
-
     a {
-      margin-left: 0px;
+      margin-left: 25px;
       margin-right: 25px;
-      color: $white;
+    }
 
-      &:hover, &:active, &:focus {
-        color: $umich_yellow;
-      }
+    .nav-link-container {
+      display: inline;
     }
   }
 }

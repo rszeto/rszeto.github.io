@@ -8,12 +8,21 @@ thumbnail: /images/project_thumbs/umich-placeholder.png
 
 ### Abstract
 
+<div class="row" style="margin: 20px 0px">
+	<div class="col-xs-12 col-sm-10 col-sm-offset-1">
+		<div class="embed-responsive embed-responsive-4by3">
+		  <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/_BkngKHaABs" allowfullscreen></iframe>
+		</div>
+	</div>
+</div>
+
 Quantitative evaluation has increased dramatically among recent video inpainting work, but the video and mask content used to gauge performance has received relatively little attention. Although attributes such as camera and background scene motion inherently change the difficulty of the task and affect methods differently, existing evaluation schemes fail to control for them, thereby providing minimal insight into inpainting failure modes. To address this gap, we propose the Diagnostic Evaluation of Video Inpainting on Landscapes (DEVIL) benchmark, which consists of two contributions: (i) a novel dataset of videos and masks labeled according to several key inpainting failure modes, and (ii) an evaluation scheme that samples slices of the dataset characterized by a fixed content attribute, and scores performance on each slice according to reconstruction, realism, and temporal consistency quality. By revealing systematic changes in performance induced by particular characteristics of the input content, our challenging benchmark enables more insightful analysis into video inpainting methods and serves as an invaluable diagnostic tool for the field.
 
-[ [arXiv][arXiv] \| [code][code] ]
+[ [arXiv][arXiv] \| [code][code] \| [poster][poster] ]
 
 [arXiv]: https://arxiv.org/abs/2105.05332
 [code]: https://github.com/MichiganCOG/devil
+[poster]: {{ site.baseurl }}/media/devil-poster.pdf
 
 ### Publications
 

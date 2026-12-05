@@ -11,5 +11,4 @@ COPY Makefile Makefile
 COPY _pub _pub
 COPY bibble/ bibble/
 
-# Compile bibliography when run
-ENTRYPOINT ["/bin/bash", "-c", "make all"]
+CMD ["/bin/bash"]

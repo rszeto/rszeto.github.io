@@ -5,49 +5,35 @@ This is a GitHub Pages website powered by Jekyll.
 ## Requirements
 
 * Docker: [Installation instructions](https://docs.docker.com/engine/install/)
-* Docker Compose: [Installation instructions](https://docs.docker.com/compose/install/)
 
-## Serve locally
+## Local development
 
-Serve this site locally without building ([source](https://github.com/envygeeks/jekyll-docker)):
+The main workflows are defined in `Makefile`.
+
+### Serve locally
+
+The `serve` target launches the site locally via Jekyll. Live reload is enabled, so any changes to source files will be reflected immediately.
 
 ```shell
-docker run --rm \
-  --volume "$PWD:/srv/jekyll" \
-  --publish 4000:4000 \
-  --publish 35729:35729 \
-  jekyll/jekyll \
-  jekyll serve --host 0.0.0.0 --livereload
+make serve
 ```
 
-## [NOT WORKING] Building and running locally
+### Build bibliography
 
-`Dockerfile` includes dependencies for running GitHub Pages and building the website's publications. `docker-compose.yml` specifies two services: (i) `jekyll`, which runs the website, and (ii) `make`, which builds the publications for inclusion on the website.
+The bibliography is defined in `bib-builder/_pub/*.bib`; these serve as the source of truth for this site's academic references. To add a reference, update the corresponding `.bib` file.
 
-Before building the website, the `github-pages` Docker image must be built first:
+The bibliography needs to be compiled into stubs that the website will consume. The image used to build these stubs is defined in `bib-builder/Dockerfile`. The targets used to build these stubs (inside the Docker container) is defined in `bib-builder/Makefile`. The stubs will then appear/update in `includes/pubs/`.
 
-```
-docker build -t github-pages .
-```
+To compile the stubs, run this command from the project root:
 
-Compiling the publications and running the website can be done with one command:
-
-```
-docker-compose up
+```shell
+make build-bib
 ```
 
-To compile the publications without running the website, run this command:
+If you need to clear out the stubs, run this command:
 
+```shell
+make clean-bib
 ```
-docker-compose run make
-```
 
-(Running `docker-compose run jekyll` should theoretically just run the website, but for some reason, the website is inaccessible when running that command.)
-
-## Adding a publication or preprint
-
-To add a publication or preprint, edit the `_pub/pubs.bib` or `_pub/preprints.bib` file. Then follow the instructions for [building and running locally](#building-and-running-locally).
-
-## Acknowledgements
-
-Thanks to [Starefossen](https://github.com/Starefossen/docker-github-pages) for providing a nice Docker image for running GitHub pages!
+If you update the bibliography, remember to re-compile the stubs and commit the stubs (in `includes/pubs`) to the repo.

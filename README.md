@@ -7,7 +7,20 @@ This is a GitHub Pages website powered by Jekyll.
 * Docker: [Installation instructions](https://docs.docker.com/engine/install/)
 * Docker Compose: [Installation instructions](https://docs.docker.com/compose/install/)
 
-## Building and running locally
+## Serve locally
+
+Serve this site locally without building ([source](https://github.com/envygeeks/jekyll-docker)):
+
+```shell
+docker run --rm \
+  --volume "$PWD:/srv/jekyll" \
+  --publish 4000:4000 \
+  --publish 35729:35729 \
+  jekyll/jekyll \
+  jekyll serve --host 0.0.0.0 --livereload
+```
+
+## [NOT WORKING] Building and running locally
 
 `Dockerfile` includes dependencies for running GitHub Pages and building the website's publications. `docker-compose.yml` specifies two services: (i) `jekyll`, which runs the website, and (ii) `make`, which builds the publications for inclusion on the website.
 
